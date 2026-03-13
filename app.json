@@ -1,4 +1,8 @@
 {
   "name": "SmartLearn",
-  "displayName": "SmartLearn"
+  "displayName": "SmartLearn",
+
+    "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-3762600746922017~4861037219"
+  }
 }

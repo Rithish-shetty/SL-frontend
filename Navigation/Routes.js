@@ -1,0 +1,18 @@
+export const Routes = {
+    Home : 'Home',
+    Chat : 'Chat',
+    Notes : 'Notes',
+    Reminder : 'Reminder',
+    About : 'About',
+    DailyGoals : 'DailyGoals',
+    Summary : 'Summary',
+    Quiz : 'Quiz',
+    Cat : 'Cat',
+    Payment : 'Payment',
+    PayInfo : 'PayInfo',
+    BigBrains : 'BigBrains',
+    TermsScreen : 'TermsScreen',
+    StudyPlanner : 'StudyPlanner',
+    QuizFromNotes : 'QuizFromNotes',
+    Progresstracker: 'Progresstracker',
+}

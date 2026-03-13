@@ -1,0 +1,37 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/SourGummy-Black.ttf",
+      "sha1": "c3d7fe2a8b018e99903f6bb5061da33449e6fd3e"
+    },
+    {
+      "path": "assets/fonts/SourGummy-Bold.ttf",
+      "sha1": "1e6cf1f8909370c0aa9d27b68090c93a7f7edca5"
+    },
+    {
+      "path": "assets/fonts/SourGummy-ExtraBold.ttf",
+      "sha1": "b714c1001f86908e323660762a8ad66412699abb"
+    },
+    {
+      "path": "assets/fonts/SourGummy-Light.ttf",
+      "sha1": "55d10b917ceb7478e079dcf4f1fa10d5db4b5584"
+    },
+    {
+      "path": "assets/fonts/SourGummy-Medium.ttf",
+      "sha1": "c94565beed2fc1cbd75ff4d50eb97aa66cd3548f"
+    },
+    {
+      "path": "assets/fonts/SourGummy-Regular.ttf",
+      "sha1": "9153a73222afa30127c671db0e17937de108a160"
+    },
+    {
+      "path": "assets/fonts/SourGummy-SemiBold.ttf",
+      "sha1": "d78565e6e678074628fdb0ad7c0c1b2b416dd22e"
+    },
+    {
+      "path": "assets/fonts/SourGummy-Thin.ttf",
+      "sha1": "8dab034e7b86ad436180fb1c97ad0759c4561fe7"
+    }
+  ]
+}

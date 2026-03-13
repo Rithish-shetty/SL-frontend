@@ -28,7 +28,6 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-	  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
@@ -37,7 +36,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
+	<string>BootSplash</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>arm64</string>
@@ -50,5 +49,16 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>SourGummy-Black.ttf</string>
+		<string>SourGummy-Bold.ttf</string>
+		<string>SourGummy-ExtraBold.ttf</string>
+		<string>SourGummy-Light.ttf</string>
+		<string>SourGummy-Medium.ttf</string>
+		<string>SourGummy-Regular.ttf</string>
+		<string>SourGummy-SemiBold.ttf</string>
+		<string>SourGummy-Thin.ttf</string>
+	</array>
 </dict>
 </plist>

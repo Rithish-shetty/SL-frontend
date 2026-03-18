@@ -9,6 +9,7 @@ import {
   Alert,
   ToastAndroid,
   Modal,
+  StyleSheet,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { LinearGradient } from 'react-native-linear-gradient';
@@ -40,13 +41,13 @@ const rewarded = RewardedAd.createForAdRequest(rewardedAdUnitId, {
 });
 
 const topics = [
-  { name: 'Science' },
-  { name: 'Mathematics' },
-  { name: 'History' },
-  { name: 'Geography' },
-  { name: 'General Knowledge' },
-  { name: 'Technology' },
-  { name: 'English Grammar' },
+  { name: 'Science',           icon: '⚗️', accent: '#4FC3F7', sub: 'Physics, Chemistry, Biology'   },
+  { name: 'Mathematics',       icon: '📐', accent: '#81C784', sub: 'Algebra, Geometry, Calculus'    },
+  { name: 'History',           icon: '🏛️', accent: '#FFB74D', sub: 'World events, Civilizations'    },
+  { name: 'Geography',         icon: '🌍', accent: '#4DB6AC', sub: 'Countries, Maps, Nature'         },
+  { name: 'General Knowledge', icon: '💡', accent: '#F06292', sub: 'Culture, Current affairs'        },
+  { name: 'Technology',        icon: '💻', accent: '#9575CD', sub: 'AI, Coding, Gadgets'             },
+  { name: 'English Grammar',   icon: '📝', accent: '#FF8A65', sub: 'Writing, Vocabulary, Syntax'     },
 ];
 
 // ─────────────────────────────────────────────
@@ -68,30 +69,19 @@ const TokenLimitModal = ({ visible, data, onClose, onUpgrade, isPro }) => {
           borderWidth: 1,
           borderColor: '#2c2c4a',
         }}>
-          {/* Icon */}
           <Text style={{ fontSize: fontScaling(40), textAlign: 'center', marginBottom: verticelScaling(8) }}>🚫</Text>
-
-          {/* Title */}
           <Text style={{ color: '#fff', fontSize: fontScaling(18), fontFamily: getFontFamily('SourGummy', '700'), textAlign: 'center', marginBottom: verticelScaling(8) }}>
             {data.title || 'Daily Limit Reached'}
           </Text>
-
-          {/* Message */}
           <Text style={{ color: '#8A8AA0', fontSize: fontScaling(13), textAlign: 'center', marginBottom: verticelScaling(6), lineHeight: fontScaling(20) }}>
             {data.message}
           </Text>
-
-          {/* Reset time */}
           <Text style={{ color: '#00D4FF', fontSize: fontScaling(12), textAlign: 'center', marginBottom: verticelScaling(20) }}>
             🔄 Resets at {resets}
           </Text>
-
-          {/* Full red usage bar */}
           <View style={{ backgroundColor: '#0f0f1e', borderRadius: verticelScaling(8), height: verticelScaling(8), marginBottom: verticelScaling(20), overflow: 'hidden' }}>
             <View style={{ width: '100%', height: '100%', backgroundColor: '#e74c3c', borderRadius: verticelScaling(8) }} />
           </View>
-
-          {/* Free users → upgrade | Pro users → come back tomorrow */}
           {!isPro ? (
             <TouchableOpacity
               onPress={onUpgrade}
@@ -108,8 +98,6 @@ const TokenLimitModal = ({ visible, data, onClose, onUpgrade, isPro }) => {
               </Text>
             </View>
           )}
-
-          {/* Dismiss */}
           <TouchableOpacity onPress={onClose} style={{ alignItems: 'center', paddingVertical: verticelScaling(10) }}>
             <Text style={{ color: '#5a5a7a', fontSize: fontScaling(13), fontFamily: getFontFamily('SourGummy') }}>Got it</Text>
           </TouchableOpacity>
@@ -120,27 +108,45 @@ const TokenLimitModal = ({ visible, data, onClose, onUpgrade, isPro }) => {
 };
 
 // ─────────────────────────────────────────────
+// TOPIC CARD
+// ─────────────────────────────────────────────
+const TopicCard = ({ topic, onPress }) => (
+  <TouchableOpacity
+    activeOpacity={0.7}
+    onPress={() => onPress(topic.name)}
+    style={topicStyles.card}
+  >
+    <View style={[topicStyles.iconWrap, { backgroundColor: `${topic.accent}18` }]}>
+      <Text style={topicStyles.icon}>{topic.icon}</Text>
+    </View>
+    <View style={topicStyles.textWrap}>
+      <Text style={topicStyles.name}>{topic.name}</Text>
+      <Text style={topicStyles.sub}>{topic.sub}</Text>
+    </View>
+    <Text style={topicStyles.arrow}>›</Text>
+  </TouchableOpacity>
+);
+
+// ─────────────────────────────────────────────
 // MAIN COMPONENT
 // ─────────────────────────────────────────────
 const ChallengeMode = ({ navigation }) => {
   const dispatch = useDispatch();
   const { isPro, quizCount } = useSelector(state => state.subscriptionSlice);
 
-  const [loading, setLoading] = useState(false);
-  const [questions, setQuestions] = useState([]);
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
-  const [score, setScore] = useState(0);
-  const [showResult, setShowResult] = useState(false);
-  const [topic, setTopic] = useState('');
-  const [showAdBanner, setShowAdBanner] = useState(false);
-  const [pendingTopic, setPendingTopic] = useState(null);
-  const [adLoaded, setAdLoaded] = useState(false);
-  const [adShowing, setAdShowing] = useState(false);
-
-  // Token limit state
+  const [loading, setLoading]                               = useState(false);
+  const [questions, setQuestions]                           = useState([]);
+  const [currentQuestion, setCurrentQuestion]               = useState(0);
+  const [selectedAnswer, setSelectedAnswer]                 = useState(null);
+  const [score, setScore]                                   = useState(0);
+  const [showResult, setShowResult]                         = useState(false);
+  const [topic, setTopic]                                   = useState('');
+  const [showAdBanner, setShowAdBanner]                     = useState(false);
+  const [pendingTopic, setPendingTopic]                     = useState(null);
+  const [adLoaded, setAdLoaded]                             = useState(false);
+  const [adShowing, setAdShowing]                           = useState(false);
   const [tokenLimitModalVisible, setTokenLimitModalVisible] = useState(false);
-  const [tokenLimitData, setTokenLimitData] = useState(null);
+  const [tokenLimitData, setTokenLimitData]                 = useState(null);
 
   const pendingTopicRef = useRef(null);
 
@@ -155,7 +161,6 @@ const ChallengeMode = ({ navigation }) => {
         }
       },
     );
-
     const unsubscribeEarned = rewarded.addAdEventListener(
       RewardedAdEventType.EARNED_REWARD,
       () => {
@@ -169,25 +174,19 @@ const ChallengeMode = ({ navigation }) => {
         rewarded.load();
       },
     );
-
     rewarded.load();
-
     return () => {
       unsubscribeLoaded();
       unsubscribeEarned();
     };
   }, [adShowing, dispatch]);
 
-  // ─────────────────────────────────────────────
-  // GENERATE QUIZ — with token limit handling
-  // ─────────────────────────────────────────────
   const generateQuiz = async (selectedTopic) => {
     setLoading(true);
     setTopic(selectedTopic);
     setCurrentQuestion(0);
     setScore(0);
     setShowResult(false);
-
     try {
       const response = await fetch(`${API_URL}/generate-quiz`, {
         method: 'POST',
@@ -197,20 +196,14 @@ const ChallengeMode = ({ navigation }) => {
         },
         body: JSON.stringify({ topic: selectedTopic }),
       });
-
       const data = await response.json();
-
-      // BLOCKED at 100% — show modal
       if (response.status === 429 && data.error === 'limit_reached') {
         setTokenLimitData(data);
         setTokenLimitModalVisible(true);
         return;
       }
-
       if (data.questions && data.questions.length > 0) {
         setQuestions(data.questions);
-
-        // WARNING at 80% — show toast
         if (data.token_warning) {
           ToastAndroid.showWithGravityAndOffset(
             `⚠️ ${data.token_warning.message}`,
@@ -248,7 +241,6 @@ const ChallengeMode = ({ navigation }) => {
     setShowAdBanner(false);
     pendingTopicRef.current = pendingTopic;
     setPendingTopic(null);
-
     if (adLoaded) {
       rewarded.show();
     } else {
@@ -298,7 +290,7 @@ const ChallengeMode = ({ navigation }) => {
     }, 1000);
   };
 
-  // ─── Loading / Ad Loading Screen ──────────────────────────────────────────
+  // ─── Loading Screen ───────────────────────────────────────────────────────
   if (loading || adShowing) {
     return (
       <View style={styles.container}>
@@ -412,30 +404,38 @@ const ChallengeMode = ({ navigation }) => {
           onPress={() => navigation.navigate(Home)}
         />
 
-        {/* Quiz attempts remaining for free users */}
         {!isPro && (
-          <View style={{ alignItems: 'flex-end', paddingHorizontal: horizontelScaling(16), paddingBottom: verticelScaling(4) }}>
-            <Text style={{ color: quizCount >= QUIZ_LIMIT - 1 ? '#F5A623' : '#8A8AA0', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy') }}>
-              {Math.max(0, QUIZ_LIMIT - quizCount)} quizzes remaining
-            </Text>
+          <View style={topicStyles.pillWrap}>
+            <View style={[
+              topicStyles.pill,
+              { borderColor: quizCount >= QUIZ_LIMIT - 1 ? '#F5A62340' : '#ffffff15' },
+            ]}>
+              <View style={[
+                topicStyles.pillDot,
+                { backgroundColor: quizCount >= QUIZ_LIMIT - 1 ? '#F5A623' : '#4CAF87' },
+              ]} />
+              <Text style={[
+                topicStyles.pillText,
+                { color: quizCount >= QUIZ_LIMIT - 1 ? '#F5A623' : '#4a5568' },
+              ]}>
+                {Math.max(0, QUIZ_LIMIT - quizCount)} quiz{Math.max(0, QUIZ_LIMIT - quizCount) !== 1 ? 'zes' : ''} remaining
+              </Text>
+            </View>
           </View>
         )}
 
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <View style={styles.topicsGrid}>
-            {topics.map((t, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.topicCard}
-                onPress={() => handleTopicPress(t.name)}
-              >
-                <View style={styles.topicGradient}>
-                  <Text style={styles.topicName}>{t.name}</Text>
-                </View>
-                <View style={[styles.topicBorder, { borderColor: t.color }]} />
-              </TouchableOpacity>
-            ))}
-          </View>
+        <View style={topicStyles.headingWrap}>
+          <Text style={topicStyles.headingLabel}>CHOOSE A TOPIC</Text>
+          <Text style={topicStyles.headingTitle}>What do you want{'\n'}to be challenged on?</Text>
+        </View>
+
+        <ScrollView
+          contentContainerStyle={topicStyles.list}
+          showsVerticalScrollIndicator={false}
+        >
+          {topics.map((t, index) => (
+            <TopicCard key={index} topic={t} onPress={handleTopicPress} />
+          ))}
         </ScrollView>
 
         {!isPro && (
@@ -456,7 +456,6 @@ const ChallengeMode = ({ navigation }) => {
           onGoAdFree={() => { setShowAdBanner(false); navigation.navigate('Payment'); }}
         />
 
-        {/* Token Limit Modal */}
         <TokenLimitModal
           visible={tokenLimitModalVisible}
           data={tokenLimitData}
@@ -470,3 +469,96 @@ const ChallengeMode = ({ navigation }) => {
 };
 
 export default ChallengeMode;
+
+// ─────────────────────────────────────────────
+// TOPIC STYLES
+// ─────────────────────────────────────────────
+const topicStyles = StyleSheet.create({
+  pillWrap: {
+    paddingHorizontal: horizontelScaling(16),
+    paddingBottom: verticelScaling(4),
+    alignItems: 'flex-end',
+  },
+  pill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: horizontelScaling(6),
+    borderWidth: 1,
+    borderRadius: verticelScaling(20),
+    paddingHorizontal: horizontelScaling(10),
+    paddingVertical: verticelScaling(4),
+    backgroundColor: 'rgba(255,255,255,0.04)',
+  },
+  pillDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  pillText: {
+    fontSize: fontScaling(11),
+    fontFamily: getFontFamily('SourGummy'),
+  },
+  headingWrap: {
+    paddingHorizontal: horizontelScaling(18),
+    paddingTop: verticelScaling(10),
+    paddingBottom: verticelScaling(14),
+  },
+  headingLabel: {
+    color: '#4a5568',
+    fontSize: fontScaling(10),
+    letterSpacing: 2.5,
+    fontFamily: getFontFamily('SourGummy', '600'),
+    marginBottom: verticelScaling(5),
+  },
+  headingTitle: {
+    color: '#e2e8f0',
+    fontSize: fontScaling(20),
+    fontFamily: getFontFamily('SourGummy', '700'),
+    lineHeight: fontScaling(28),
+  },
+  list: {
+    paddingHorizontal: horizontelScaling(14),
+    paddingBottom: verticelScaling(20),
+    gap: verticelScaling(10),
+  },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#111111',
+    borderRadius: verticelScaling(14),
+    borderWidth: 1,
+    borderColor: '#1e1e1e',
+    paddingVertical: verticelScaling(14),
+    paddingHorizontal: horizontelScaling(14),
+  },
+  iconWrap: {
+    width: horizontelScaling(42),
+    height: horizontelScaling(42),
+    borderRadius: horizontelScaling(12),
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: horizontelScaling(14),
+  },
+  icon: {
+    fontSize: fontScaling(20),
+  },
+  textWrap: {
+    flex: 1,
+  },
+  name: {
+    color: '#e2e8f0',
+    fontSize: fontScaling(15),
+    fontFamily: getFontFamily('SourGummy', '600'),
+    marginBottom: verticelScaling(2),
+  },
+  sub: {
+    color: '#4a5568',
+    fontSize: fontScaling(12),
+    fontFamily: getFontFamily('SourGummy'),
+  },
+  arrow: {
+    color: '#2e2e2e',
+    fontSize: fontScaling(22),
+    marginLeft: horizontelScaling(8),
+  },
+});

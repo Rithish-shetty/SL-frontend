@@ -275,7 +275,7 @@ const PlanCard = ({ plan, dispatch }) => {
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <FontAwesomeIcon icon={faCalendarAlt} color="#666" size={11} />
                 <Text style={{
-                  color: '#666',
+                  color: '#ccd6e0',
                   fontSize: fontScaling(12),
                   fontFamily: getFontFamily('SourGummy', '400'),
                 }}>
@@ -536,10 +536,10 @@ const StudyPlanner = ({ navigation }) => {
                 flex: 1, backgroundColor: '#1C1C1E', borderRadius: 14, padding: 14,
                 borderWidth: 1, borderColor: '#2C2C2E', alignItems: 'center',
               }}>
-                <Text style={{ color: '#10A37F', fontSize: fontScaling(22), fontFamily: getFontFamily('SourGummy', '700') }}>
+                <Text style={{ color: '#fff', fontSize: fontScaling(22), fontFamily: getFontFamily('SourGummy', '700') }}>
                   {plans.length}
                 </Text>
-                <Text style={{ color: '#666', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '400'), marginTop: 2 }}>
+                <Text style={{ color: '#fff', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '400'), marginTop: 2 }}>
                   Active Plans
                 </Text>
               </View>
@@ -547,10 +547,10 @@ const StudyPlanner = ({ navigation }) => {
                 flex: 1, backgroundColor: '#1C1C1E', borderRadius: 14, padding: 14,
                 borderWidth: 1, borderColor: '#2C2C2E', alignItems: 'center',
               }}>
-                <Text style={{ color: '#10A37F', fontSize: fontScaling(22), fontFamily: getFontFamily('SourGummy', '700') }}>
+                <Text style={{ color: '#fff', fontSize: fontScaling(22), fontFamily: getFontFamily('SourGummy', '700') }}>
                   {plans.reduce((acc, p) => acc + p.schedule.reduce((a, d) => a + d.completed.filter(Boolean).length, 0), 0)}
                 </Text>
-                <Text style={{ color: '#666', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '400'), marginTop: 2 }}>
+                <Text style={{ color: '#fff', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '400'), marginTop: 2 }}>
                   Tasks Done
                 </Text>
               </View>
@@ -558,8 +558,8 @@ const StudyPlanner = ({ navigation }) => {
                 flex: 1, backgroundColor: '#1C1C1E', borderRadius: 14, padding: 14,
                 borderWidth: 1, borderColor: '#2C2C2E', alignItems: 'center',
               }}>
-                <FontAwesomeIcon icon={faClock} color="#10A37F" size={20} />
-                <Text style={{ color: '#666', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '400'), marginTop: 4 }}>
+                <FontAwesomeIcon icon={faClock} color="#fff" size={20} />
+                <Text style={{ color: '#fff', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '400'), marginTop: 4 }}>
                   {plans.length > 0
                     ? `${Math.min(...plans.map(p => Math.max(daysUntil(p.examDate), 0)))}d nearest`
                     : 'No exams'}

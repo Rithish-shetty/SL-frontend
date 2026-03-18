@@ -43,7 +43,7 @@ export default StyleSheet.create({
     padding: verticelScaling(18),
     backgroundColor: '#1A1A1A', // assistant reply bubble
     borderRadius: 18,
-    color: '#E5E5E5',
+    color: '#ccd6e0',
     fontSize: fontScaling(15),
     lineHeight: verticelScaling(22),
     borderWidth: 1,

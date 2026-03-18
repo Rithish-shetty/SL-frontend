@@ -73,7 +73,7 @@ const StatCard = ({ emoji, label, value, color, delay, wide }) => {
           {count}
         </Text>
         <Text style={{
-          color: '#666',
+          color: '#ccd6e0',
           fontSize: fontScaling(12),
           fontFamily: getFontFamily('SourGummy', '400'),
           lineHeight: verticelScaling(18),
@@ -110,7 +110,7 @@ const StreakBar = ({ streak, longestStreak, anim }) => {
             🔥 Study Streak
           </Text>
           <Text style={{
-            color: '#666', fontSize: fontScaling(12),
+            color: '#ccd6e0', fontSize: fontScaling(12),
             fontFamily: getFontFamily('SourGummy', '400'), marginTop: 2,
           }}>
             Longest: {longestStreak} days
@@ -231,7 +231,7 @@ const ProgressTracker = ({ navigation }) => {
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <View>
                 <Text style={{
-                  color: '#888', fontSize: fontScaling(11),
+                  color: '#ccd6e0', fontSize: fontScaling(11),
                   fontFamily: getFontFamily('SourGummy', '600'),
                   letterSpacing: 1, marginBottom: verticelScaling(4),
                 }}>
@@ -245,7 +245,7 @@ const ProgressTracker = ({ navigation }) => {
                 </Text>
                 {levelInfo.next && (
                   <Text style={{
-                    color: '#555', fontSize: fontScaling(12),
+                    color: '#ccd6e0', fontSize: fontScaling(12),
                     fontFamily: getFontFamily('SourGummy', '400'), marginTop: 4,
                   }}>
                     {levelInfo.next - totalActivity} activities to next level
@@ -274,7 +274,7 @@ const ProgressTracker = ({ navigation }) => {
                   }} />
                 </View>
                 <Text style={{
-                  color: '#444', fontSize: fontScaling(10),
+                  color: '#ccd6e0', fontSize: fontScaling(10),
                   fontFamily: getFontFamily('SourGummy', '400'),
                   textAlign: 'right', marginTop: verticelScaling(4),
                 }}>
@@ -293,7 +293,7 @@ const ProgressTracker = ({ navigation }) => {
 
           {/* Stats section label */}
           <Text style={{
-            color: '#555', fontSize: fontScaling(11),
+            color: '#ccd6e0', fontSize: fontScaling(11),
             fontFamily: getFontFamily('SourGummy', '700'),
             letterSpacing: 1.5, marginBottom: verticelScaling(10), marginLeft: horizontelScaling(4),
           }}>

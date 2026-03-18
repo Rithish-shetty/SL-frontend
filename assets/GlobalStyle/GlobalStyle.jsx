@@ -8,5 +8,5 @@ export const GlobalStyle =  StyleSheet.create({
     }
 });
 
-// for texts 10% F8FAFC
+// for texts 10% ccd6e0
 // for 30% 1a1a1a

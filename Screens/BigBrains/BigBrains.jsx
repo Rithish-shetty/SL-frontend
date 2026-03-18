@@ -391,7 +391,7 @@ const BigBrains = ({ navigation }) => {
                         </Text>
                         <FontAwesomeIcon icon={faCrown} color="#F5A623" size={12} />
                       </View>
-                      <Text style={{ color: '#8A9BB0', fontSize: fontScaling(12), fontFamily: getFontFamily('SourGummy','500'), marginBottom: verticelScaling(6) }}>
+                      <Text style={{ color: '#ccd6e0', fontSize: fontScaling(13), fontFamily: getFontFamily('SourGummy','500'), marginBottom: verticelScaling(6) }}>
                         {brain.title}
                       </Text>
 

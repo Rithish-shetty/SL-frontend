@@ -120,7 +120,7 @@ const SectionHeader = ({ emoji, title, subtitle, anim }) => (
     </View>
     {subtitle ? (
       <Text style={{
-        color: '#555', fontSize: fontScaling(12),
+        color: '#ccd6e0', fontSize: fontScaling(12),
         fontFamily: getFontFamily('SourGummy', '400'),
         marginLeft: horizontelScaling(42),
       }}>
@@ -175,7 +175,7 @@ const MotivationCard = ({ emoji, title, subtitle, color, enabled, onToggle, onCh
             {title}
           </Text>
           <Text style={{
-            color: '#555', fontSize: fontScaling(11),
+            color: '#ccd6e0', fontSize: fontScaling(11),
             fontFamily: getFontFamily('SourGummy', '400'),
           }}>
             {subtitle}
@@ -378,7 +378,7 @@ const Reminder = ({ navigation }) => {
       body: getRandom(MORNING_MOTIVATIONS),
       android: { channelId: CHANNEL_MOTIVATION, importance: AndroidImportance.HIGH, pressAction: { id: 'default' }, smallIcon: 'ic_launcher' },
     }, { type: TriggerType.TIMESTAMP, timestamp: nextTriggerFor(morningHour), repeatFrequency: RepeatFrequency.DAILY, alarmManager: true });
-    ToastAndroid.show(`Morning motivation ON at ${fmtHour(morningHour)} 🌅`, ToastAndroid.SHORT);
+    ToastAndroid.show(`Morning motivation ON 🌅`, ToastAndroid.SHORT);
   };
 
   // ── Toggle evening ───────────────────────────────────────────────────────
@@ -397,7 +397,7 @@ const Reminder = ({ navigation }) => {
       body: getRandom(EVENING_MOTIVATIONS),
       android: { channelId: CHANNEL_MOTIVATION, importance: AndroidImportance.HIGH, pressAction: { id: 'default' }, smallIcon: 'ic_launcher' },
     }, { type: TriggerType.TIMESTAMP, timestamp: nextTriggerFor(eveningHour), repeatFrequency: RepeatFrequency.DAILY, alarmManager: true });
-    ToastAndroid.show(`Evening motivation ON at ${fmtHour(eveningHour)} 🌙`, ToastAndroid.SHORT);
+    ToastAndroid.show(`Evening motivation ON 🌙`, ToastAndroid.SHORT);
   };
 
   // ── One-off custom reminder ──────────────────────────────────────────────
@@ -486,7 +486,7 @@ const Reminder = ({ navigation }) => {
             onPress={() => { setTimePickerFor(null); setOpen(true); }}
           >
             <Text style={styles.btn}>
-              {myDate ? `📅  ${myDate}` : '📅  Choose Time'}
+              {myDate ? `${myDate}` : 'Choose Time'}
             </Text>
           </TouchableOpacity>
         </Animated.View>
@@ -504,7 +504,7 @@ const Reminder = ({ navigation }) => {
             <Text style={[styles.btn, {
               color: (text.length > 0 && myDate) ? '#fff' : '#555',
             }]}>
-              ✅  Confirm Reminder
+              Confirm Reminder
             </Text>
           </TouchableOpacity>
         </Animated.View>
@@ -574,7 +574,7 @@ const Reminder = ({ navigation }) => {
               </Text>
             </View>
             <Text style={{
-              color: '#444', fontSize: fontScaling(10),
+              color: '#666', fontSize: fontScaling(10),
               fontFamily: getFontFamily('SourGummy', '400'),
             }}>
               what you'll receive
@@ -582,7 +582,7 @@ const Reminder = ({ navigation }) => {
           </View>
 
           <Text style={{
-            color: '#ccc', fontSize: fontScaling(13),
+            color: '#ccd6e0', fontSize: fontScaling(13),
             fontFamily: getFontFamily('SourGummy', '400'),
             lineHeight: verticelScaling(20),
           }}>

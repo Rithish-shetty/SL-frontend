@@ -291,7 +291,7 @@ const Summary = ({ navigation }) => {
 
         {!isPro && (
           <View style={{ alignItems: 'flex-end', paddingHorizontal: 16, paddingBottom: 4 }}>
-            <Text style={{ color: flashCardCount >= FLASHCARD_LIMIT - 1 ? '#F5A623' : '#8A8AA0', fontSize: 11 }}>
+            <Text style={{ color: flashCardCount >= FLASHCARD_LIMIT - 1 ? '#F5A623' : '#ccd6e0', fontSize: 11 }}>
               {Math.max(0, FLASHCARD_LIMIT - flashCardCount)} flashcards remaining
             </Text>
           </View>

@@ -136,12 +136,6 @@ export default function Cat({navigation}) {
           onPress={() => navigation.navigate(Home)}
         />
 
-        <Animated.View style={[styles.Description, animStyle(descriptionAnim, 16)]}>
-          <Text style={styles.txt}>
-            {/* Long ago, a cat ate a spinning glitch and became the Oiia. Now, it is condemned to float in your app forever, singing the song of its people. It doesn't want treats. It doesn't want pets. It only wants to be dragged across your screen while the beat drops. It is the hero we didn't ask for, but the nugget we deserve. */}
-          </Text>
-        </Animated.View>
-
         <Animated.View style={[styles.txtContainer, animStyle(hintAnim, 16)]}>
           <Text style={styles.txt}>Drag the cat to unlock the hidden brain cell</Text>
         </Animated.View>
@@ -197,7 +191,7 @@ const styles = StyleSheet.create({
   txt: {
     fontFamily: getFontFamily("SourGummy"),
     fontSize: fontScaling(17),
-    color: '#b1a3a3',
+    color: '#fff',
   },
   Description: {
     alignContent: 'center',

@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     textShadowRadius: 10,
   },
   subtitle: {
-    color: '#9CA3AF',
+    color: '#ccd6e0',
     fontSize: fontScaling(16),
     marginTop: verticelScaling(10),
     fontFamily: getFontFamily("SourGummy", '400'),

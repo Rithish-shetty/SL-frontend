@@ -528,7 +528,7 @@ const QuizFromNotes = ({ navigation }) => {
         {!isPro && (
           <View style={{ alignItems: 'flex-end', paddingHorizontal: 16, paddingBottom: 4 }}>
             <Text style={{
-              color: quizCount >= QUIZ_LIMIT - 1 ? '#F5A623' : '#8A8AA0',
+              color: quizCount >= QUIZ_LIMIT - 1 ? '#F5A623' : '#ccd6e0',
               fontSize: fontScaling(11),
               fontFamily: getFontFamily('SourGummy', '400'),
             }}>
@@ -554,7 +554,7 @@ const QuizFromNotes = ({ navigation }) => {
               <Text style={{ color: '#10A37F', fontSize: fontScaling(13), fontFamily: getFontFamily('SourGummy', '600'), marginBottom: 3 }}>
                 How it works
               </Text>
-              <Text style={{ color: '#666', fontSize: fontScaling(12), fontFamily: getFontFamily('SourGummy', '400'), lineHeight: 18 }}>
+              <Text style={{ color: '#ccd6e0', fontSize: fontScaling(12), fontFamily: getFontFamily('SourGummy', '400'), lineHeight: 18 }}>
                 Paste your notes or textbook content and the AI will generate quiz questions specifically from your material.
               </Text>
             </View>
@@ -562,7 +562,7 @@ const QuizFromNotes = ({ navigation }) => {
 
           {/* Notes input */}
           <Animated.View style={animStyle(inputAnim, 20)}>
-            <Text style={{ color: '#888', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '600'), letterSpacing: 0.5, marginBottom: 8 }}>
+            <Text style={{ color: '#ccd6e0', fontSize: fontScaling(11), fontFamily: getFontFamily('SourGummy', '600'), letterSpacing: 0.5, marginBottom: 8 }}>
               YOUR NOTES
             </Text>
             <TextInput
@@ -603,7 +603,7 @@ const QuizFromNotes = ({ navigation }) => {
               style={{ backgroundColor: '#10A37F', borderRadius: 16, padding: 16, alignItems: 'center' }}
             >
               <Text style={{ color: '#fff', fontSize: fontScaling(16), fontFamily: getFontFamily('SourGummy', '700') }}>
-                Generate Quiz 🧠
+                Generate Quiz
               </Text>
             </TouchableOpacity>
           </Animated.View>

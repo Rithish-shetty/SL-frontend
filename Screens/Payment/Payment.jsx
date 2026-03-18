@@ -35,26 +35,28 @@ const COLORS = {
 // ── Plan definitions ─────────────────────────────────────────────────
 const PLANS = [
   {
-    key:         'pro_monthly',
-    packageType: 'MONTHLY',
-    label:       'Monthly',
-    unit:        '/ month',
-    badge:       'POPULAR',
+    key:          'pro_monthly',
+    rcIdentifier: '$rc_monthly',
+    label:        'Monthly',
+    unit:         '/ month',
+    badge:        'POPULAR',
+    divisor:      1,
   },
   {
-    key:         'pro_yearly',
-    packageType: 'ANNUAL',
-    label:       'Yearly',
-    unit:        '/ month',
-    badge:       'BEST VALUE',
+    key:          'pro_6month',
+    rcIdentifier: '$rc_six_month',
+    label:        '6 Months',
+    unit:         '/ month',
+    badge:        'BEST VALUE',
+    divisor:      6,
   },
 ];
 
 const BENEFITS = [
-  { icon: '◈', label: 'Ad-Free Experience',       sub: 'Zero interruptions, pure focus'       },
-  { icon: '✦', label: 'All Characters Unlocked',  sub: 'Chat with every IqLab character'      },
-  { icon: '⬡', label: '100K Daily AI Tokens',     sub: '3× more than the free plan'           },
-  { icon: '◈', label: 'Priority AI Responses',    sub: 'Faster replies, less waiting'         },
+  { icon: '◈', label: 'Ad-Free Experience',      sub: 'Zero interruptions, pure focus'       },
+  { icon: '✦', label: 'All Characters Unlocked', sub: 'Chat with every IqLab character'      },
+  { icon: '⬡', label: '100K Daily AI Tokens',    sub: '3× more than the free plan'           },
+  { icon: '◈', label: 'Priority AI Responses',   sub: 'Faster replies, less waiting'         },
 ];
 
 // ── Component ─────────────────────────────────────────────────────────
@@ -90,6 +92,7 @@ const Payment = () => {
     ).start();
   }, []);
 
+  // ── Fetch offerings, keyed by RC identifier ──────────────────────
   useEffect(() => {
     if (!isReady) return;
     (async () => {
@@ -98,7 +101,9 @@ const Payment = () => {
         const current   = offerings.current;
         if (current) {
           const map = {};
-          current.availablePackages.forEach((p) => { map[p.packageType] = p; });
+          current.availablePackages.forEach((p) => {
+            map[p.identifier] = p; // key by identifier for custom packages
+          });
           setRcPackages(map);
         }
       } catch (e) {
@@ -109,9 +114,10 @@ const Payment = () => {
     })();
   }, [isReady]);
 
+  // ── Purchase ─────────────────────────────────────────────────────
   const handlePurchase = async () => {
     const plan = PLANS.find((p) => p.key === selectedKey);
-    const pkg  = rcPackages[plan?.packageType];
+    const pkg  = rcPackages[plan?.rcIdentifier];
     if (!pkg) return;
     setLoading(true);
     try {
@@ -128,6 +134,7 @@ const Payment = () => {
     }
   };
 
+  // ── Restore ───────────────────────────────────────────────────────
   const handleRestore = async () => {
     setLoading(true);
     try {
@@ -146,6 +153,7 @@ const Payment = () => {
     }
   };
 
+  // ── Loading state ─────────────────────────────────────────────────
   if (!isReady || fetchingPkgs) {
     return (
       <View style={styles.loaderContainer}>
@@ -165,37 +173,37 @@ const Payment = () => {
   });
 
   const selectedPlan = PLANS.find((p) => p.key === selectedKey);
-  const selectedPkg  = rcPackages[selectedPlan?.packageType];
+  const selectedPkg  = rcPackages[selectedPlan?.rcIdentifier];
 
-  // Helper: get price string for a plan
-  const getPriceString = (plan) => {
-    const pkg = rcPackages[plan.packageType];
-    return pkg?.product?.priceString ?? '—';
-  };
-
-  // For yearly: show per-month equivalent
+  // ── Price helpers ────────────────────────────────────────────────
   const getDisplayPrice = (plan) => {
-    const pkg = rcPackages[plan.packageType];
+    const pkg = rcPackages[plan.rcIdentifier];
     if (!pkg) return '—';
-    if (plan.key === 'pro_yearly') {
-      const perMonth = pkg.product.price / 12;
+    if (plan.divisor > 1) {
+      const perMonth = pkg.product.price / plan.divisor;
       return pkg.product.currencyCode
-        ? new Intl.NumberFormat('en', { style: 'currency', currency: pkg.product.currencyCode, maximumFractionDigits: 0 }).format(perMonth)
-        : `${pkg.product.priceString.charAt(0)}${Math.round(perMonth)}`;
+        ? new Intl.NumberFormat('en', {
+            style: 'currency',
+            currency: pkg.product.currencyCode,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }).format(perMonth)
+        : `${pkg.product.priceString.charAt(0)}${perMonth.toFixed(2)}`;
     }
     return pkg.product.priceString;
   };
 
   const getBilledText = (plan) => {
-    const pkg = rcPackages[plan.packageType];
+    const pkg = rcPackages[plan.rcIdentifier];
     if (!pkg) return '';
-    if (plan.key === 'pro_yearly') return `Billed ${pkg.product.priceString}/year · Save ~30%`;
+    if (plan.divisor > 1)
+      return `Billed ${pkg.product.priceString} total · Save ~16%`;
     return `Billed ${pkg.product.priceString}/month`;
   };
 
   const ctaPrice = selectedPkg
-    ? (selectedKey === 'pro_yearly'
-        ? `${selectedPkg.product.priceString}/yr`
+    ? (selectedKey === 'pro_6month'
+        ? `${selectedPkg.product.priceString}/6mo`
         : `${selectedPkg.product.priceString}/mo`)
     : '—';
 
@@ -422,8 +430,8 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: COLORS.navyBorder,
     paddingHorizontal: 16, paddingVertical: 4,
   },
-  benefitRow:   { flexDirection: 'row', alignItems: 'center', paddingVertical: 13 },
-  benefitBorder:{ borderBottomWidth: 1, borderBottomColor: COLORS.navyBorder },
+  benefitRow:    { flexDirection: 'row', alignItems: 'center', paddingVertical: 13 },
+  benefitBorder: { borderBottomWidth: 1, borderBottomColor: COLORS.navyBorder },
   benefitIconWrap: {
     width: 34, height: 34, borderRadius: 10,
     backgroundColor: COLORS.goldGlow,
